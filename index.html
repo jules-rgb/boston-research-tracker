@@ -123,6 +123,105 @@
         .filter-btn[data-institution="tufts"] .dot { background: var(--tufts); }
         .filter-btn[data-institution="bc"] .dot { background: var(--bc); }
 
+        /* Sector filters */
+        .filter-section {
+            margin-bottom: 20px;
+        }
+
+        .filter-section-title {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sector-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sector-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sector-btn:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .sector-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .sector-btn .icon {
+            font-size: 1rem;
+        }
+
+        /* Signal indicator */
+        .signal-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .signal-bar {
+            display: flex;
+            gap: 2px;
+        }
+
+        .signal-bar .bar {
+            width: 4px;
+            height: 12px;
+            background: #d1d5db;
+            border-radius: 2px;
+            transition: background 0.2s ease;
+        }
+
+        .signal-bar .bar.active {
+            background: #10b981;
+        }
+
+        .signal-bar .bar.high {
+            background: #059669;
+        }
+
+        .signal-label {
+            color: #065f46;
+        }
+
+        .signal-low .signal-label { color: #6b7280; }
+        .signal-low { background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%); }
+
+        .signal-medium .signal-label { color: #d97706; }
+        .signal-medium { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); }
+
+        .signal-high .signal-label { color: #059669; }
+        .signal-high { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+
+        .signal-very-high .signal-label { color: #7c3aed; }
+        .signal-very-high { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); }
+        .signal-very-high .bar.active { background: #7c3aed; }
+
         .search-sort {
             display: flex;
             gap: 15px;
@@ -287,6 +386,104 @@
             font-size: 0.9rem;
             color: var(--text-light);
             margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .author-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text);
+            text-decoration: none;
+            padding: 4px 10px;
+            background: var(--background);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .author-link:hover {
+            background: #0077b5;
+            color: white;
+        }
+
+        .author-link .linkedin-icon {
+            width: 14px;
+            height: 14px;
+            opacity: 0.6;
+        }
+
+        .author-link:hover .linkedin-icon {
+            opacity: 1;
+        }
+
+        .more-authors {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .author-link.is-student {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+        }
+
+        .author-link.is-student:hover {
+            background: #0077b5;
+            border-color: #0077b5;
+        }
+
+        .student-badge {
+            font-size: 0.7rem;
+            background: #f59e0b;
+            color: white;
+            padding: 1px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+            font-weight: 600;
+        }
+
+        .author-link.is-student:hover .student-badge {
+            background: white;
+            color: #0077b5;
+        }
+
+        /* Toggle filter */
+        .toggle-filter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-filter:hover {
+            border-color: var(--primary);
+        }
+
+        .toggle-filter input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .toggle-filter .toggle-label {
+            font-size: 0.95rem;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .toggle-filter:has(input:checked) {
+            background: #fef3c7;
+            border-color: #f59e0b;
         }
 
         .paper-abstract {
@@ -443,7 +640,8 @@
 
     <main class="container">
         <div class="controls">
-            <div class="controls-header">
+            <div class="filter-section">
+                <div class="filter-section-title">Institutions</div>
                 <div class="institution-filters">
                     <button class="filter-btn active" data-institution="all">All Institutions</button>
                     <button class="filter-btn" data-institution="mit">
@@ -466,6 +664,52 @@
                     </button>
                 </div>
             </div>
+            
+            <div class="filter-section">
+                <div class="filter-section-title">Research Sectors</div>
+                <div class="sector-filters">
+                    <button class="sector-btn active" data-sector="all">
+                        <span class="icon">📚</span> All Sectors
+                    </button>
+                    <button class="sector-btn" data-sector="ai">
+                        <span class="icon">🤖</span> AI & Machine Learning
+                    </button>
+                    <button class="sector-btn" data-sector="cs">
+                        <span class="icon">💻</span> Computer Science
+                    </button>
+                    <button class="sector-btn" data-sector="biology">
+                        <span class="icon">🧬</span> Biology & Life Sciences
+                    </button>
+                    <button class="sector-btn" data-sector="medicine">
+                        <span class="icon">⚕️</span> Medicine & Health
+                    </button>
+                    <button class="sector-btn" data-sector="physics">
+                        <span class="icon">⚛️</span> Physics
+                    </button>
+                    <button class="sector-btn" data-sector="chemistry">
+                        <span class="icon">🧪</span> Chemistry
+                    </button>
+                    <button class="sector-btn" data-sector="engineering">
+                        <span class="icon">⚙️</span> Engineering
+                    </button>
+                    <button class="sector-btn" data-sector="math">
+                        <span class="icon">📐</span> Mathematics
+                    </button>
+                    <button class="sector-btn" data-sector="environment">
+                        <span class="icon">🌍</span> Environmental Science
+                    </button>
+                    <button class="sector-btn" data-sector="social">
+                        <span class="icon">👥</span> Social Sciences
+                    </button>
+                    <button class="sector-btn" data-sector="economics">
+                        <span class="icon">📊</span> Economics & Business
+                    </button>
+                    <button class="sector-btn" data-sector="neuro">
+                        <span class="icon">🧠</span> Neuroscience
+                    </button>
+                </div>
+            </div>
+            
             <div class="search-sort">
                 <div class="search-box">
                     <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -474,9 +718,9 @@
                     <input type="text" id="searchInput" placeholder="Search papers by title or keyword...">
                 </div>
                 <select id="sortSelect">
+                    <option value="signal">High Signal</option>
                     <option value="date">Most Recent</option>
                     <option value="cited_by_count">Most Cited</option>
-                    <option value="relevance_score">Relevance</option>
                 </select>
                 <select id="timeFilter">
                     <option value="7">Last 7 days</option>
@@ -484,6 +728,10 @@
                     <option value="90">Last 90 days</option>
                     <option value="365">Last year</option>
                 </select>
+                <label class="toggle-filter">
+                    <input type="checkbox" id="studentFilter">
+                    <span class="toggle-label">🎓 Students Only</span>
+                </label>
             </div>
         </div>
 
@@ -564,16 +812,83 @@
             }
         };
 
+        // Research sector configurations with keywords for matching
+        const SECTORS = {
+            ai: {
+                name: 'AI & Machine Learning',
+                keywords: ['artificial intelligence', 'machine learning', 'deep learning', 'neural network', 'natural language processing', 'nlp', 'computer vision', 'reinforcement learning', 'transformer', 'gpt', 'llm', 'large language model', 'generative ai', 'chatbot', 'robotics'],
+                topics: ['artificial intelligence', 'machine learning']
+            },
+            cs: {
+                name: 'Computer Science',
+                keywords: ['algorithm', 'software', 'programming', 'database', 'distributed system', 'cybersecurity', 'cryptography', 'blockchain', 'cloud computing', 'data structure', 'compiler', 'operating system', 'networking', 'parallel computing'],
+                topics: ['computer science', 'software engineering', 'information systems']
+            },
+            biology: {
+                name: 'Biology & Life Sciences',
+                keywords: ['biology', 'genomics', 'genetics', 'cell', 'molecular', 'protein', 'dna', 'rna', 'evolution', 'ecology', 'biodiversity', 'microbiology', 'bacteria', 'virus', 'immunology', 'biochemistry', 'bioinformatics', 'crispr', 'gene'],
+                topics: ['biology', 'life sciences', 'biochemistry', 'genetics', 'molecular biology']
+            },
+            medicine: {
+                name: 'Medicine & Health',
+                keywords: ['medical', 'clinical', 'patient', 'disease', 'therapy', 'treatment', 'diagnosis', 'cancer', 'tumor', 'cardiovascular', 'diabetes', 'infection', 'vaccine', 'drug', 'pharmaceutical', 'surgery', 'hospital', 'healthcare', 'epidemiology', 'public health'],
+                topics: ['medicine', 'health sciences', 'clinical medicine', 'public health']
+            },
+            physics: {
+                name: 'Physics',
+                keywords: ['physics', 'quantum', 'particle', 'photon', 'electron', 'gravitational', 'cosmology', 'astrophysics', 'thermodynamics', 'optics', 'laser', 'plasma', 'superconductor', 'magnetic', 'nuclear', 'relativity', 'string theory'],
+                topics: ['physics', 'astrophysics', 'quantum physics']
+            },
+            chemistry: {
+                name: 'Chemistry',
+                keywords: ['chemistry', 'chemical', 'catalyst', 'synthesis', 'polymer', 'organic', 'inorganic', 'electrochemistry', 'spectroscopy', 'crystallography', 'nanoparticle', 'material'],
+                topics: ['chemistry', 'chemical engineering']
+            },
+            engineering: {
+                name: 'Engineering',
+                keywords: ['engineering', 'mechanical', 'electrical', 'civil', 'aerospace', 'structural', 'manufacturing', 'automation', 'control system', 'sensor', 'actuator', 'microelectronics', 'semiconductor', 'circuit', 'signal processing'],
+                topics: ['engineering', 'mechanical engineering', 'electrical engineering', 'civil engineering']
+            },
+            math: {
+                name: 'Mathematics',
+                keywords: ['mathematics', 'mathematical', 'theorem', 'algebra', 'calculus', 'topology', 'statistics', 'probability', 'optimization', 'differential equation', 'linear', 'geometry', 'number theory', 'combinatorics'],
+                topics: ['mathematics', 'statistics', 'applied mathematics']
+            },
+            environment: {
+                name: 'Environmental Science',
+                keywords: ['environment', 'climate', 'sustainability', 'renewable', 'solar', 'wind energy', 'carbon', 'emission', 'pollution', 'ecosystem', 'conservation', 'biodiversity', 'ocean', 'atmospheric', 'global warming', 'green'],
+                topics: ['environmental science', 'climate change', 'sustainability']
+            },
+            social: {
+                name: 'Social Sciences',
+                keywords: ['social', 'sociology', 'psychology', 'anthropology', 'political', 'policy', 'education', 'culture', 'behavior', 'cognitive', 'human', 'society', 'community', 'demographic', 'survey', 'qualitative'],
+                topics: ['social sciences', 'sociology', 'psychology', 'political science']
+            },
+            economics: {
+                name: 'Economics & Business',
+                keywords: ['economic', 'economy', 'finance', 'market', 'business', 'management', 'investment', 'trade', 'monetary', 'fiscal', 'gdp', 'inflation', 'banking', 'accounting', 'entrepreneurship', 'startup'],
+                topics: ['economics', 'business', 'finance', 'management']
+            },
+            neuro: {
+                name: 'Neuroscience',
+                keywords: ['neuroscience', 'brain', 'neural', 'neuron', 'cognitive', 'cortex', 'hippocampus', 'synapse', 'neuroimaging', 'fmri', 'eeg', 'alzheimer', 'parkinson', 'psychiatric', 'consciousness', 'memory', 'perception'],
+                topics: ['neuroscience', 'cognitive science', 'neurology']
+            }
+        };
+
         // State
         let allPapers = [];
         let displayedPapers = [];
         let currentPage = 1;
         let currentInstitution = 'all';
+        let currentSector = 'all';
+        let studentFilterEnabled = false;
         let isLoading = false;
         const PAPERS_PER_PAGE = 20;
 
         // DOM Elements
         const papersGrid = document.getElementById('papersGrid');
+        const studentFilterCheckbox = document.getElementById('studentFilter');
         const searchInput = document.getElementById('searchInput');
         const sortSelect = document.getElementById('sortSelect');
         const timeFilter = document.getElementById('timeFilter');
@@ -600,6 +915,16 @@
                 });
             });
 
+            // Sector filters
+            document.querySelectorAll('.sector-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.sector-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSector = btn.dataset.sector;
+                    filterAndDisplayPapers();
+                });
+            });
+
             // Search
             let searchTimeout;
             searchInput.addEventListener('input', () => {
@@ -613,6 +938,12 @@
             // Time filter
             timeFilter.addEventListener('change', () => {
                 fetchAllPapers();
+            });
+
+            // Student filter toggle
+            studentFilterCheckbox.addEventListener('change', () => {
+                studentFilterEnabled = studentFilterCheckbox.checked;
+                filterAndDisplayPapers();
             });
 
             // Load more
@@ -634,7 +965,8 @@
             const fetchPromises = Object.entries(INSTITUTIONS).map(async ([key, inst]) => {
                 try {
                     const todayStr = new Date().toISOString().split('T')[0];
-                    const url = `https://api.openalex.org/works?filter=authorships.institutions.id:${inst.id},from_publication_date:${fromDateStr},to_publication_date:${todayStr}&sort=publication_date:desc&per_page=50&mailto=research-tracker@example.com`;
+                    // Exclude corrections, errata, retractions, and editorial content
+                    const url = `https://api.openalex.org/works?filter=authorships.institutions.id:${inst.id},from_publication_date:${fromDateStr},to_publication_date:${todayStr},type:!erratum,type:!correction,type:!retraction,type:!editorial,type:!letter&sort=publication_date:desc&per_page=50&mailto=research-tracker@example.com`;
                     const response = await fetch(url);
                     const data = await response.json();
                     
@@ -653,13 +985,35 @@
                 const results = await Promise.all(fetchPromises);
                 allPapers = results.flat();
                 
-                // Filter out papers with future dates
-                const today = new Date();
-                today.setHours(23, 59, 59, 999); // End of today
+                // Filter out papers with future dates (strict comparison)
+                const todayStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
                 allPapers = allPapers.filter(paper => {
-                    if (!paper.publication_date) return true;
-                    const pubDate = new Date(paper.publication_date);
-                    return pubDate <= today;
+                    if (!paper.publication_date) return false; // Exclude papers without dates
+                    // Direct string comparison works for YYYY-MM-DD format
+                    return paper.publication_date <= todayStr;
+                });
+                
+                console.log(`Filtered to ${allPapers.length} papers with dates on or before ${todayStr}`);
+                
+                // Filter out corrections, errata, and similar non-original content
+                const excludedTypes = ['erratum', 'correction', 'retraction', 'editorial', 'letter', 'reply'];
+                const excludedTitlePatterns = /^(correction|erratum|retraction|corrigendum|author correction|publisher correction)/i;
+                allPapers = allPapers.filter(paper => {
+                    const type = (paper.type || '').toLowerCase();
+                    const title = paper.title || '';
+                    // Exclude by type
+                    if (excludedTypes.includes(type)) return false;
+                    // Exclude by title starting with correction-related words
+                    if (excludedTitlePatterns.test(title)) return false;
+                    return true;
+                });
+                
+                // Mark papers that have student authors (for optional filtering)
+                allPapers.forEach(paper => {
+                    paper.hasStudentAuthor = (paper.authorships || []).some(authorship => {
+                        const rawAffiliations = (authorship.raw_affiliation_strings || []).join(' ').toLowerCase();
+                        return STUDENT_KEYWORDS.some(keyword => rawAffiliations.includes(keyword));
+                    });
                 });
                 
                 // Remove duplicates (papers with same DOI)
@@ -685,12 +1039,100 @@
             isLoading = false;
         }
 
+        // Calculate signal score for a paper based on multiple quality indicators
+        function calculateSignalScore(paper) {
+            let score = 0;
+            
+            // 1. Journal/Source quality (max 30 points)
+            // Higher cited sources indicate higher quality venues
+            const sourceCitations = paper.primary_location?.source?.cited_by_count || 0;
+            score += Math.min(30, Math.log10(sourceCitations + 1) * 6);
+            
+            // 2. Author reputation (max 25 points)
+            // Sum of top authors' citation counts
+            const authorCitations = (paper.authorships || [])
+                .slice(0, 5)
+                .reduce((sum, a) => sum + (a.author?.cited_by_count || 0), 0);
+            score += Math.min(25, Math.log10(authorCitations + 1) * 4);
+            
+            // 3. Paper citations (max 15 points)
+            // Direct citations to this paper
+            const citations = paper.cited_by_count || 0;
+            score += Math.min(15, Math.log10(citations + 1) * 5);
+            
+            // 4. Reference depth (max 10 points)
+            // Well-researched papers cite more sources
+            const refCount = paper.referenced_works?.length || 0;
+            score += Math.min(10, refCount / 5);
+            
+            // 5. Institutional collaboration (max 10 points)
+            // Multiple authors from tracked institutions = more significant
+            const trackedInstitutionIds = Object.values(INSTITUTIONS).map(i => i.id);
+            const uniqueTrackedInstitutions = new Set();
+            (paper.authorships || []).forEach(authorship => {
+                (authorship.institutions || []).forEach(inst => {
+                    const instId = inst.id?.replace('https://openalex.org/', '');
+                    if (trackedInstitutionIds.includes(instId)) {
+                        uniqueTrackedInstitutions.add(instId);
+                    }
+                });
+            });
+            score += Math.min(10, uniqueTrackedInstitutions.size * 3);
+            
+            // 6. Open Access bonus (5 points)
+            // Open access papers have higher visibility and impact
+            if (paper.open_access?.is_oa) {
+                score += 5;
+            }
+            
+            // 7. Recency bonus (max 5 points)
+            // Slight boost for very recent papers
+            const daysSincePublication = paper.publication_date 
+                ? (new Date() - new Date(paper.publication_date)) / (1000 * 60 * 60 * 24)
+                : 365;
+            score += Math.max(0, 5 - (daysSincePublication / 7));
+            
+            return score;
+        }
+
         function filterAndDisplayPapers() {
             let filtered = [...allPapers];
+            
+            // ALWAYS filter out future dates first (failsafe)
+            const todayDate = new Date().toISOString().split('T')[0];
+            filtered = filtered.filter(paper => {
+                if (!paper.publication_date) return false;
+                return paper.publication_date <= todayDate;
+            });
 
             // Filter by institution
             if (currentInstitution !== 'all') {
                 filtered = filtered.filter(p => p.institutionKey === currentInstitution);
+            }
+
+            // Filter by student authors (optional)
+            if (studentFilterEnabled) {
+                filtered = filtered.filter(p => p.hasStudentAuthor);
+            }
+
+            // Filter by sector
+            if (currentSector !== 'all') {
+                const sector = SECTORS[currentSector];
+                filtered = filtered.filter(paper => {
+                    // Check title
+                    const title = (paper.title || '').toLowerCase();
+                    // Check abstract
+                    const abstractWords = paper.abstract_inverted_index ? Object.keys(paper.abstract_inverted_index).join(' ').toLowerCase() : '';
+                    // Check topics
+                    const topics = (paper.topics || []).map(t => (t.display_name || '').toLowerCase()).join(' ');
+                    // Check concepts (legacy)
+                    const concepts = (paper.concepts || []).map(c => (c.display_name || '').toLowerCase()).join(' ');
+                    
+                    const searchText = `${title} ${abstractWords} ${topics} ${concepts}`;
+                    
+                    // Match if any keyword is found
+                    return sector.keywords.some(keyword => searchText.includes(keyword.toLowerCase()));
+                });
             }
 
             // Filter by search
@@ -706,7 +1148,13 @@
 
             // Sort
             const sortBy = sortSelect.value;
-            if (sortBy === 'cited_by_count') {
+            if (sortBy === 'signal') {
+                // Calculate signal scores and sort
+                filtered.forEach(paper => {
+                    paper.signalScore = calculateSignalScore(paper);
+                });
+                filtered.sort((a, b) => b.signalScore - a.signalScore);
+            } else if (sortBy === 'cited_by_count') {
                 filtered.sort((a, b) => (b.cited_by_count || 0) - (a.cited_by_count || 0));
             } else if (sortBy === 'date') {
                 filtered.sort((a, b) => new Date(b.publication_date) - new Date(a.publication_date));
@@ -738,11 +1186,130 @@
                 papersToShow.length < displayedPapers.length ? 'block' : 'none';
         }
 
+        function detectSectors(paper) {
+            const title = (paper.title || '').toLowerCase();
+            const abstractWords = paper.abstract_inverted_index ? Object.keys(paper.abstract_inverted_index).join(' ').toLowerCase() : '';
+            const topics = (paper.topics || []).map(t => (t.display_name || '').toLowerCase()).join(' ');
+            const searchText = `${title} ${abstractWords} ${topics}`;
+            
+            const matchedSectors = [];
+            for (const [key, sector] of Object.entries(SECTORS)) {
+                const matches = sector.keywords.filter(keyword => searchText.includes(keyword.toLowerCase()));
+                if (matches.length >= 1) {
+                    matchedSectors.push({ key, name: sector.name, matches: matches.length });
+                }
+            }
+            
+            // Sort by number of matches and return top 2
+            matchedSectors.sort((a, b) => b.matches - a.matches);
+            return matchedSectors.slice(0, 2);
+        }
+
+        const SECTOR_ICONS = {
+            ai: '🤖', cs: '💻', biology: '🧬', medicine: '⚕️', physics: '⚛️',
+            chemistry: '🧪', engineering: '⚙️', math: '📐', environment: '🌍',
+            social: '👥', economics: '📊', neuro: '🧠'
+        };
+
+        function getSignalLevel(score) {
+            if (score >= 50) return { level: 'very-high', label: 'Top Signal', bars: 5 };
+            if (score >= 35) return { level: 'high', label: 'High Signal', bars: 4 };
+            if (score >= 20) return { level: 'medium', label: 'Medium Signal', bars: 3 };
+            if (score >= 10) return { level: 'low', label: 'Low Signal', bars: 2 };
+            return { level: 'low', label: 'Low Signal', bars: 1 };
+        }
+
+        function createSignalIndicator(paper) {
+            // Calculate score if not already calculated
+            const score = paper.signalScore ?? calculateSignalScore(paper);
+            const { level, label, bars } = getSignalLevel(score);
+            
+            const barHtml = Array(5).fill(0).map((_, i) => 
+                `<div class="bar ${i < bars ? 'active' : ''}"></div>`
+            ).join('');
+            
+            return `
+                <div class="signal-indicator signal-${level}" title="Signal Score: ${score.toFixed(1)}/100">
+                    <div class="signal-bar">${barHtml}</div>
+                    <span class="signal-label">${label}</span>
+                </div>
+            `;
+        }
+
+        const STUDENT_KEYWORDS = [
+            'phd student', 'phd candidate', 'doctoral student', 'doctoral candidate',
+            'ph.d. student', 'ph.d. candidate', 'graduate student', 'grad student',
+            'undergraduate', 'undergrad', 'bachelor student', 'master student',
+            'masters student', 'msc student', 'ms student', 'research student',
+            'student researcher', 'predoctoral', 'pre-doctoral'
+        ];
+
+        function isStudentAuthor(authorship) {
+            const rawAffiliations = (authorship.raw_affiliation_strings || []).join(' ').toLowerCase();
+            return STUDENT_KEYWORDS.some(keyword => rawAffiliations.includes(keyword));
+        }
+
+        function getStudentType(authorship) {
+            const rawAffiliations = (authorship.raw_affiliation_strings || []).join(' ').toLowerCase();
+            if (rawAffiliations.includes('undergraduate') || rawAffiliations.includes('undergrad') || rawAffiliations.includes('bachelor')) {
+                return 'Undergrad';
+            }
+            if (rawAffiliations.includes('phd') || rawAffiliations.includes('ph.d') || rawAffiliations.includes('doctoral')) {
+                return 'PhD';
+            }
+            if (rawAffiliations.includes('master') || rawAffiliations.includes('msc') || rawAffiliations.includes('ms student')) {
+                return 'Masters';
+            }
+            if (rawAffiliations.includes('graduate student') || rawAffiliations.includes('grad student')) {
+                return 'Grad';
+            }
+            return 'Student';
+        }
+
+        function createAuthorWithLinkedIn(authorship) {
+            const name = authorship.author?.display_name;
+            if (!name) return null;
+            
+            // Create LinkedIn search URL
+            const linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(name)}`;
+            
+            // Get institution if available
+            const institution = authorship.institutions?.[0]?.display_name || '';
+            const tooltip = institution ? `${name} - ${institution}` : name;
+            
+            // Check if student
+            const isStudent = isStudentAuthor(authorship);
+            const studentType = isStudent ? getStudentType(authorship) : null;
+            const studentBadge = isStudent ? `<span class="student-badge">${studentType}</span>` : '';
+            const studentClass = isStudent ? 'is-student' : '';
+            
+            return `
+                <a href="${linkedInUrl}" target="_blank" rel="noopener" class="author-link ${studentClass}" title="${tooltip}">
+                    <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    ${name}
+                    ${studentBadge}
+                </a>
+            `;
+        }
+
         function createPaperCard(paper) {
             const inst = INSTITUTIONS[paper.institutionKey];
-            const authors = paper.authorships?.slice(0, 3).map(a => a.author?.display_name).filter(Boolean).join(', ') || 'Unknown Authors';
-            const moreAuthors = paper.authorships?.length > 3 ? ` et al.` : '';
+            const authorLinks = (paper.authorships || [])
+                .slice(0, 4)
+                .map(a => createAuthorWithLinkedIn(a))
+                .filter(Boolean)
+                .join('');
+            const remainingAuthors = (paper.authorships?.length || 0) - 4;
+            const moreAuthorsText = remainingAuthors > 0 ? `<span class="more-authors">+${remainingAuthors} more</span>` : '';
             const abstract = reconstructAbstract(paper.abstract_inverted_index);
+            // Skip papers with future dates (final safety check)
+            const todayCheck = new Date().toISOString().split('T')[0];
+            if (paper.publication_date && paper.publication_date > todayCheck) {
+                return ''; // Don't render this paper
+            }
+            
             const pubDate = paper.publication_date ? new Date(paper.publication_date).toLocaleDateString('en-US', { 
                 year: 'numeric', 
                 month: 'short', 
@@ -750,6 +1317,11 @@
             }) : 'Unknown date';
             const paperUrl = paper.doi ? `https://doi.org/${paper.doi.replace('https://doi.org/', '')}` : paper.id;
             const type = paper.type_crossref || paper.type || 'article';
+            const sectors = detectSectors(paper);
+            const sectorTags = sectors.map(s => 
+                `<span class="paper-tag" style="background: #fef3c7; color: #92400e;">${SECTOR_ICONS[s.key] || '📄'} ${s.name}</span>`
+            ).join('');
+            const signalIndicator = createSignalIndicator(paper);
 
             return `
                 <article class="paper-card" data-institution="${paper.institutionKey}">
@@ -757,14 +1329,18 @@
                         <h3 class="paper-title">
                             <a href="${paperUrl}" target="_blank" rel="noopener">${paper.title || 'Untitled'}</a>
                         </h3>
-                        <span class="paper-date">${pubDate}</span>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                            ${signalIndicator}
+                            <span class="paper-date">${pubDate}</span>
+                        </div>
                     </div>
                     <div class="paper-meta">
                         <span class="paper-tag institution">${inst.name}</span>
+                        ${sectorTags}
                         <span class="paper-tag">${type}</span>
                         ${paper.open_access?.is_oa ? '<span class="paper-tag" style="background: #d1fae5; color: #059669;">Open Access</span>' : ''}
                     </div>
-                    <p class="paper-authors">${authors}${moreAuthors}</p>
+                    <div class="paper-authors">${authorLinks}${moreAuthorsText}</div>
                     ${abstract ? `<p class="paper-abstract">${abstract}</p>` : ''}
                     <div class="paper-footer">
                         <div class="paper-stats">
